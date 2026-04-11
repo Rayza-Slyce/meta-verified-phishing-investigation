@@ -342,6 +342,12 @@ Abuse reports were submitted to:
 
 - Rebrandly (link distribution)
 - Vercel (hosting provider)
+- URLScan.io (public threat visibility)
+- Netcraft, Google Safe Browsing, Microsoft (to support wider detection and blocking.)
+
+Following responsible disclosure, the primary phishing infrastructure was classified as malicious by Netcraft, with additional report outcomes pending from other platforms.
+
+![Threat Intel Classification](images/report_outcome.png)
 
 ---
 
