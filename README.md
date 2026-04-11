@@ -330,9 +330,9 @@ These findings support the earlier network analysis, reinforcing that the phishi
 
 **Evidence:**
 
-![urlscan Summary](images/urlscan_summary.png)
+![urlscan Summary](images/19_urlscan_summary.png)
 
-![urlscan Infrastructure](images/urlscan_infrastructure.png)
+![urlscan Infrastructure](images/20_urlscan_infrastructure.png)
 
 ---
 
@@ -347,9 +347,9 @@ Abuse reports were submitted to:
 
 Following responsible disclosure, the primary phishing infrastructure was classified as malicious by Netcraft, with additional report outcomes pending from other platforms.
 
-![Threat Intel Classification](images/report_outcome.png)
+![Threat Intel Classification](images/21_report_outcome.png)
 
-![Delivery Link Unavailable](images/rebrandly_link_unavailable.png)
+![Delivery Link Unavailable](images/22_rebrandly_link_unavailable.png)
 
 ---
 
