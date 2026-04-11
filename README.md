@@ -14,11 +14,11 @@ This phishing campaign used a multi-stage flow designed to build trust, collect 
 
 Through controlled testing using a burner account, virtual machine, and VPN, I observed:
 
-- Personal data collection via a fake Meta form  
-- Credential harvesting via a fake Facebook login prompt  
-- Real 2FA codes being triggered from Facebook  
-- Encrypted data exfiltration via `/api/send-request`  
-- Victim tracking via a third-party geolocation API  
+- Personal data collection via a fake Meta form
+- Credential harvesting via a fake Facebook login prompt
+- Real 2FA codes being triggered from Facebook
+- Encrypted data exfiltration via `/api/send-request`
+- Victim tracking via a third-party geolocation API
 
 The behaviour observed strongly indicates a **real-time account takeover attack**, rather than a basic credential harvesting page.
 
@@ -26,11 +26,11 @@ The behaviour observed strongly indicates a **real-time account takeover attack*
 
 ## Scope & Ethics
 
-- Testing performed using a burner Facebook account  
-- No real credentials were used  
-- All activity conducted inside a virtual machine  
-- VPN used throughout to avoid exposing my real IP/location  
-- No attempt made to access unauthorised systems  
+- Testing performed using a burner Facebook account
+- No real credentials were used
+- All activity conducted inside a virtual machine
+- VPN used throughout to avoid exposing my real IP/location
+- No attempt made to access unauthorised systems
 
 The objective was purely to understand the attack and report it responsibly.
 
@@ -40,8 +40,8 @@ The objective was purely to understand the attack and report it responsibly.
 
 The investigation started with an Instagram DM containing:
 
-- A Meta-branded message  
-- A PDF attachment  
+- A Meta-branded message
+- A PDF attachment
 - A shortened link:
 
 ```
@@ -64,9 +64,9 @@ That made me curious enough to dig deeper.
 
 Clicking the link triggered a staged flow:
 
-1. A Cloudflare-style “Verifying…” page  
-2. A reCAPTCHA challenge  
-3. Redirect to a hosted page on Vercel  
+1. A Cloudflare-style “Verifying…” page
+2. A reCAPTCHA challenge
+3. Redirect to a hosted page on Vercel
 
 ```
 https://verifytickcheck.vercel.app
@@ -75,9 +75,9 @@ https://verifytickcheck.vercel.app
 At this point, things became more interesting.
 
 The use of:
-- Cloudflare-style verification  
-- reCAPTCHA  
-- a clean hosted frontend  
+- Cloudflare-style verification
+- reCAPTCHA
+- a clean hosted frontend
 
 …suggested this wasn’t a basic phishing page. It was designed to feel legitimate and slow the user down just enough to build trust.
 
@@ -113,20 +113,20 @@ This suggested the page may already be tracking or preparing to capture informat
 
 After passing the verification steps, the page presented a Meta-branded form requesting:
 
-- Name  
-- Email  
-- Business email  
-- Phone number  
-- Date of birth  
+- Name
+- Email
+- Business email
+- Phone number
+- Date of birth
 
 At this stage, the intent became clearer.
 
 This wasn’t just about credentials — it was collecting a broader profile of the victim.
 
 That kind of data can be used for:
-- account recovery bypass attempts  
-- identity profiling  
-- improving success of further attacks  
+- account recovery bypass attempts
+- identity profiling
+- improving success of further attacks
 
 **Evidence:**
 
@@ -178,12 +178,35 @@ This was the key moment in the investigation.
 Instead of sending structured form data, everything was being packaged into a single encoded blob.
 
 That strongly suggested:
-- client-side processing  
-- encryption before transmission  
+- client-side processing
+- encryption before transmission
 
 **Evidence:**
 
 ![Captured POST Request](images/11_meta_api_send_request._after_password_entry.png)
+
+---
+
+## Infrastructure Analysis (Passive Intelligence)
+
+To better understand the underlying infrastructure without further interacting with the phishing site, the URL was analysed using urlscan.io.
+
+This provided a passive view of how the phishing kit was hosted and how it communicated externally.
+
+Key observations:
+
+- The domain `verifytickcheck.vercel.app` resolved to infrastructure associated with **Amazon (AS16509)**
+- Additional communication was observed with an IP linked to **Hetzner (AS24940)**
+- The scan showed **2 IPs across 2 countries**, indicating distributed backend infrastructure
+- This was the **first recorded scan of the domain**, suggesting newly deployed or low-visibility infrastructure
+
+These findings support the earlier network analysis, reinforcing that the phishing kit was not a simple static page but part of an active backend system capable of handling and processing victim data.
+
+**Evidence:**
+
+![urlscan Summary](images/urlscan_summary.png)
+
+![urlscan Infrastructure](images/urlscan_infrastructure.png)
 
 ---
 
@@ -222,11 +245,11 @@ Host: apip.cc
 
 This returned:
 
-- IP address  
-- Country  
-- Region  
-- City  
-- ISP  
+- IP address
+- Country
+- Region
+- City
+- ISP
 
 Because I was using a VPN, the location resolved to the VPN endpoint rather than my real location.
 
@@ -247,8 +270,8 @@ Shortly after, a **real Facebook 2FA code** was sent to the associated email acc
 This was a critical moment.
 
 It confirmed that:
-- The attacker was attempting a real login  
-- The phishing page was acting as a relay  
+- The attacker was attempting a real login
+- The phishing page was acting as a relay
 
 **Evidence:**
 
@@ -268,11 +291,11 @@ POST /api/send-request
 
 At this point, the full attack flow became clear:
 
-1. Victim enters credentials  
-2. Attacker attempts login  
-3. Facebook sends real 2FA code  
-4. Victim enters code into phishing page  
-5. Code is sent to attacker  
+1. Victim enters credentials
+2. Attacker attempts login
+3. Facebook sends real 2FA code
+4. Victim enters code into phishing page
+5. Code is sent to attacker
 
 This is not theoretical — it is a functioning account takeover process.
 
@@ -286,8 +309,8 @@ This is not theoretical — it is a functioning account takeover process.
 
 While attempting to dig deeper using browser developer tools, I encountered:
 
-- Forced redirects  
-- DevTools being blocked or disrupted  
+- Forced redirects
+- DevTools being blocked or disrupted
 
 This suggests the phishing kit includes anti-analysis measures to prevent inspection of its underlying logic.
 
@@ -298,20 +321,20 @@ That aligns with the overall quality of the kit — this is not a basic setup.
 ## Indicators of Compromise (IOCs)
 
 **Domains:**
-- rebrand.ly  
-- verifytickcheck.vercel.app  
-- apip.cc  
+- rebrand.ly
+- verifytickcheck.vercel.app
+- apip.cc
 
 **Endpoints:**
-- /api/send-request  
-- /json  
+- /api/send-request
+- /json
 
 **Techniques Observed:**
-- Credential harvesting  
-- 2FA interception  
-- Client-side encryption  
-- Victim fingerprinting  
-- Anti-analysis protections  
+- Credential harvesting
+- 2FA interception
+- Client-side encryption
+- Victim fingerprinting
+- Anti-analysis protections
 
 ---
 
@@ -319,8 +342,8 @@ That aligns with the overall quality of the kit — this is not a basic setup.
 
 Abuse reports were submitted to:
 
-- Rebrandly (link distribution)  
-- Vercel (hosting provider)  
+- Rebrandly (link distribution)
+- Vercel (hosting provider)
 
 ---
 
@@ -328,11 +351,11 @@ Abuse reports were submitted to:
 
 This investigation reinforced a few key points:
 
-- Watching network traffic is often more valuable than analysing page content  
-- Encryption in client-side traffic is a strong indicator of intentional data handling  
-- Modern phishing kits can replicate legitimate workflows surprisingly well  
-- Multi-stage flows (verification → form → login → 2FA) are increasingly common  
-- Controlled environments (VM + VPN) are essential when analysing live threats  
+- Watching network traffic is often more valuable than analysing page content
+- Encryption in client-side traffic is a strong indicator of intentional data handling
+- Modern phishing kits can replicate legitimate workflows surprisingly well
+- Multi-stage flows (verification → form → login → 2FA) are increasingly common
+- Controlled environments (VM + VPN) are essential when analysing live threats
 
 ---
 
@@ -341,10 +364,10 @@ This investigation reinforced a few key points:
 What started as a fairly typical phishing message turned out to be a well-structured attack chain capable of full account takeover.
 
 The combination of:
-- realistic UI  
-- staged interaction  
-- encrypted data handling  
-- real-time 2FA interception  
+- realistic UI
+- staged interaction
+- encrypted data handling
+- real-time 2FA interception
 
 …shows a level of effort that goes beyond basic phishing kits.
 
