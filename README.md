@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This investigation began from a suspicious Instagram DM offering a “Meta Verified” badge. What initially looked like a fairly standard phishing attempt quickly revealed itself to be a more structured and capable phishing kit, designed not just to collect credentials, but to capture full account access including 2FA.
+This investigation began from a suspicious Instagram DM offering a “Meta Verified” badge. What initially looked like a fairly standard phishing attempt quickly revealed itself to be a convincing and capable phishing kit, designed not just to collect credentials, but to capture full account access including 2FA.
 
 My goal was to follow the full attack chain, understand how the data was being handled, and determine whether this was a simple phishing page or a real account takeover mechanism.
 
@@ -183,7 +183,7 @@ That strongly suggested:
 
 **Evidence:**
 
-![Captured POST Request](images/11_meta_api_send_request_after_password_entry.png)
+![Captured POST Request](images/11_meta_api_send_request._after_password_entry.png)
 
 ---
 
