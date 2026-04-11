@@ -196,7 +196,7 @@ This provided a passive view of how the phishing kit was hosted and how it commu
 Key observations:
 
 - The domain `verifytickcheck.vercel.app` resolved to infrastructure associated with **Amazon (AS16509)**
-- Additional communication was observed with an IP linked to **Hetzner (AS24940)**
+- Additional communication was observed with an IP linked to **Hetzner (AS24940)**, a cloud hosting provider. This suggests the phishing kit may be using separate backend infrastructure to process or store exfiltrated data.
 - The scan showed **2 IPs across 2 countries**, indicating distributed backend infrastructure
 - This was the **first recorded scan of the domain**, suggesting newly deployed or low-visibility infrastructure
 
