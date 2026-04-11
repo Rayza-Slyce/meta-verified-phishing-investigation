@@ -1,4 +1,4 @@
-# Meta Verified Phishing Campaign Investigation
+# Meta Verified Phishing Kit Analysis: Real-Time 2FA Interception & Account Takeover
 
 ## Introduction
 
@@ -20,7 +20,7 @@ Through controlled testing using a burner account, virtual machine, and VPN, I o
 - Encrypted data exfiltration via `/api/send-request`
 - Victim tracking via a third-party geolocation API
 
-The behaviour observed strongly indicates a **real-time account takeover attack**, rather than a basic credential harvesting page.
+The behaviour observed demonstrates a **real-time account takeover attack**, rather than a basic credential harvesting page.
 
 ---
 
