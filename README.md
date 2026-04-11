@@ -300,7 +300,7 @@ That aligns with the overall quality of the kit — this is not a basic setup.
 **Domains:**
 - rebrand.ly/tick-new
 - verifytickcheck.vercel.app/required
-- apip.cc
+- apip.cc (legitimate geolocation API used for victim tracking)
 
 **Endpoints:**
 - /api/send-request
