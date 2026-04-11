@@ -298,8 +298,8 @@ That aligns with the overall quality of the kit — this is not a basic setup.
 ## Indicators of Compromise (IOCs)
 
 **Domains:**
-- rebrand.ly
-- verifytickcheck.vercel.app
+- rebrand.ly/tick-new
+- verifytickcheck.vercel.app/required
 - apip.cc
 
 **Endpoints:**
