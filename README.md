@@ -19,7 +19,7 @@ This represents an active account takeover mechanism rather than a simple phishi
 
 ## Scope & Ethics
 
-- All testing conducted using a controlled burner account  
+- All testing conducted using a controlled burner accounts (Facebook, Gmail)  
 - Testing performed within a virtual machine environment  
 - VPN used during interaction to avoid exposing real IP/location  
 - No real credentials were used  
