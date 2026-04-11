@@ -187,29 +187,6 @@ That strongly suggested:
 
 ---
 
-## Infrastructure Analysis (Passive Intelligence)
-
-To better understand the underlying infrastructure without further interacting with the phishing site, the URL was analysed using urlscan.io.
-
-This provided a passive view of how the phishing kit was hosted and how it communicated externally.
-
-Key observations:
-
-- The domain `verifytickcheck.vercel.app` resolved to infrastructure associated with **Amazon (AS16509)**
-- Additional communication was observed with an IP linked to **Hetzner (AS24940)**, a cloud hosting provider. This suggests the phishing kit may be using separate backend infrastructure to process or store exfiltrated data.
-- The scan showed **2 IPs across 2 countries**, indicating distributed backend infrastructure
-- This was the **first recorded scan of the domain**, suggesting newly deployed or low-visibility infrastructure
-
-These findings support the earlier network analysis, reinforcing that the phishing kit was not a simple static page but part of an active backend system capable of handling and processing victim data.
-
-**Evidence:**
-
-![urlscan Summary](images/urlscan_summary.png)
-
-![urlscan Infrastructure](images/urlscan_infrastructure.png)
-
----
-
 ## Encrypted Data Observation
 
 Decoding the captured data revealed:
@@ -335,6 +312,27 @@ That aligns with the overall quality of the kit — this is not a basic setup.
 - Client-side encryption
 - Victim fingerprinting
 - Anti-analysis protections
+
+---
+
+## Infrastructure Analysis (Passive Intelligence)
+
+I performed passive infrastructure analysis using urlscan.io to understand how the phishing kit was hosted and supported externally.
+
+Key observations:
+
+- The domain `verifytickcheck.vercel.app` resolved to infrastructure associated with **Amazon (AS16509)**
+- Additional communication was observed with an IP linked to **Hetzner (AS24940)**, a cloud hosting provider. This suggests the phishing kit may be using separate backend infrastructure to process or store exfiltrated data.
+- The scan showed **2 IPs across 2 countries**, indicating distributed backend infrastructure
+- This was the **first recorded scan of the domain**, suggesting newly deployed or low-visibility infrastructure
+
+These findings support the earlier network analysis, reinforcing that the phishing kit was not a simple static page but part of an active backend system capable of handling and processing victim data.
+
+**Evidence:**
+
+![urlscan Summary](images/urlscan_summary.png)
+
+![urlscan Infrastructure](images/urlscan_infrastructure.png)
 
 ---
 
