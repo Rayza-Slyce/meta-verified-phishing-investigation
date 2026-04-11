@@ -349,6 +349,8 @@ Following responsible disclosure, the primary phishing infrastructure was classi
 
 ![Threat Intel Classification](images/report_outcome.png)
 
+![Delivery Link Unavailable](images/rebrandly_link_unavailable.png)
+
 ---
 
 ## Lessons Learned
