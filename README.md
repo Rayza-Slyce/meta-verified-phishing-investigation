@@ -345,13 +345,36 @@ Abuse reports were submitted to:
 - URLScan.io (public threat visibility)
 - Netcraft, Google Safe Browsing, Microsoft (to support wider detection and blocking.)
 
-Following responsible disclosure, the primary phishing infrastructure was classified as malicious by Netcraft.The associated delivery link (Rebrandly) is now unavailable, indicating likely takedown or disruption with additional report outcomes pending from other platforms.
+Following responsible disclosure, the primary phishing infrastructure was classified as malicious by Netcraft. The associated delivery link (Rebrandly) is now unavailable, Google Chrome presents a malicious site warning, and the Vercel-hosted deployment is no longer accessible. 
+This confirms full takedown of this campaign. 
 
 ![Threat Intel Classification](images/21_report_outcome.png)
 
-![Delivery Link Unavailable](images/22_rebrandly_link_unavailable.png)
+![Delivery Link Unavailable](images/22_takedown_confirmed.png)
+
+Whilst this was a satisfying result, this phishing kit will likely be reused across multiple instances. Going forward, I will remain attentive to similar deployments by monitoring for consistent behavioural indicators such as API endpoints, encryption patterns, and hosting infrastructure identified during this investigation.  
 
 ---
+
+## Detection & Future Monitoring
+
+Given the likelihood of this phishing kit being reused, several behavioural indicators were identified that can support detection of future instances.
+
+Key indicators include:
+
+- `/api/send-request` endpoint used for data exfiltration  
+- Encrypted payloads beginning with `U2FsdGVkX1` (CryptoJS salted format)  
+- Use of `apip.cc/json` for IP geolocation  
+- Hosting on `*.vercel.app` domains  
+
+These indicators can be used to proactively search for similar deployments. Example queries include:
+
+- "api/send-request"  
+- "U2FsdGVkX1"  
+- "apip.cc/json"  
+- site:vercel.app "Meta Verified"  
+
+Monitoring platforms such as URLScan.io can be used to identify potential matches and investigate new instances of this phishing kit.
 
 ## Lessons Learned
 
