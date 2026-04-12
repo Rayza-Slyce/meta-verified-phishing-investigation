@@ -99,7 +99,7 @@ Triggering the reCAPTCHA resulted in a network request being sent.
 
 That stood out.
 
-A normal CAPTCHA should validate interaction — not immediately generate outbound requests containing data.
+A normal CAPTCHA should validate interaction, not immediately generate outbound requests containing data.
 
 This suggested the page may already be tracking or preparing to capture information before any meaningful input.
 
@@ -121,7 +121,7 @@ After passing the verification steps, the page presented a Meta-branded form req
 
 At this stage, the intent became clearer.
 
-This wasn’t just about credentials — it was collecting a broader profile of the victim.
+This wasn’t just about credentials, it was collecting a broader profile of the victim.
 
 That kind of data can be used for:
 - account recovery bypass attempts
@@ -197,7 +197,7 @@ Salted__...
 
 This indicates that the data is encrypted (likely AES via a library such as CryptoJS).
 
-At this point, I didn’t attempt full decryption, but that wasn’t necessary to understand intent.
+At this point, I didn’t attempt full decryption, as that wasn’t necessary to understand intent. Relevant JavaScript files were preserved for potential follow-up analysis to further understand the encryption implementation.
 
 The important takeaway was:
 
