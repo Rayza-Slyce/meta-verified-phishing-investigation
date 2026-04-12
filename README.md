@@ -322,7 +322,7 @@ I performed passive infrastructure analysis using urlscan.io to understand how t
 Key observations:
 
 - The domain `verifytickcheck.vercel.app` resolved to infrastructure associated with **Amazon (AS16509)**
-- Additional communication was observed with an IP linked to **Hetzner (AS24940)**, a cloud hosting provider. This suggests the phishing kit may be using separate backend infrastructure to process or store exfiltrated data.
+- Additional communication was observed with an IP linked to **Hetzner (AS24940)**, a cloud hosting provider.
 - The scan showed **2 IPs across 2 countries**, indicating distributed backend infrastructure
 - This was the **first recorded scan of the domain**, suggesting newly deployed or low-visibility infrastructure
 
@@ -343,15 +343,17 @@ Abuse reports were submitted to:
 - Rebrandly (link distribution)
 - Vercel (hosting provider)
 - URLScan.io (public threat visibility)
-- Netcraft, Google Safe Browsing, Microsoft (to support wider detection and blocking.)
+- Netcraft, Google Safe Browsing, Microsoft (to support wider detection and blocking)
 
 Following responsible disclosure, the primary phishing infrastructure was classified as malicious by Netcraft. The associated delivery link (Rebrandly) is now unavailable, Google Chrome presents a malicious site warning, and the Vercel-hosted deployment is no longer accessible.
 
-This confirms effective takedown of this campaign. 
+**This confirms effective takedown of this campaign.**
 
 ![Threat Intel Classification](images/21_report_outcome.png)
 
 ![Delivery Link Unavailable](images/22_takedown_confirmed.png)
+
+---
 
 Whilst this was a satisfying result, this phishing kit will likely be reused across multiple instances. Going forward, I will remain attentive to similar deployments by monitoring for consistent behavioural indicators such as API endpoints, encryption patterns, and hosting infrastructure identified during this investigation.  
 
@@ -376,6 +378,8 @@ These indicators can be used to proactively search for similar deployments. Exam
 - site:vercel.app "Meta Verified"  
 
 Monitoring platforms such as URLScan.io can be used to identify potential matches and investigate new instances of this phishing kit.
+
+---
 
 ## Lessons Learned
 
