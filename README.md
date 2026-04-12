@@ -201,7 +201,7 @@ At this point, I didn’t attempt full decryption, as that wasn’t necessary to
 
 The important takeaway was:
 
-> User input is being encrypted and exfiltrated off the page
+**User input is being encrypted and exfiltrated off the page**
 
 That confirms deliberate data handling, not accidental logging or debugging behaviour.
 
