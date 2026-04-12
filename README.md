@@ -401,4 +401,3 @@ The combination of:
 
 …shows a level of effort that goes beyond basic phishing kits.
 
-All findings were derived from observable behaviour and captured traffic, following a practical, investigation-led approach.
