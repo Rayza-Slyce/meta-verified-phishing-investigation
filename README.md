@@ -345,7 +345,8 @@ Abuse reports were submitted to:
 - URLScan.io (public threat visibility)
 - Netcraft, Google Safe Browsing, Microsoft (to support wider detection and blocking.)
 
-Following responsible disclosure, the primary phishing infrastructure was classified as malicious by Netcraft. The associated delivery link (Rebrandly) is now unavailable, Google Chrome presents a malicious site warning, and the Vercel-hosted deployment is no longer accessible. 
+Following responsible disclosure, the primary phishing infrastructure was classified as malicious by Netcraft. The associated delivery link (Rebrandly) is now unavailable, Google Chrome presents a malicious site warning, and the Vercel-hosted deployment is no longer accessible.
+
 This confirms full takedown of this campaign. 
 
 ![Threat Intel Classification](images/21_report_outcome.png)
