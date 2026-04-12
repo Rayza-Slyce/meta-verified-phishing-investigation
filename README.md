@@ -197,7 +197,7 @@ Salted__...
 
 This indicates that the data is encrypted (likely AES via a library such as CryptoJS).
 
-At this point, I didn’t attempt full decryption, as that wasn’t necessary to understand intent. Relevant JavaScript files were preserved for potential follow-up analysis to further understand the encryption implementation.
+At this point, I didn’t attempt full decryption, as that wasn’t necessary to understand intent. Relevant JavaScript files were preserved for potential follow-up analysis to further understand how the data is being encrypted and sent.
 
 The important takeaway was:
 
